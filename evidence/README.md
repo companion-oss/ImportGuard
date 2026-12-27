@@ -2,7 +2,7 @@
 
 These JSON reports were produced by installing the built 0.1.0 wheel and
 running its console script, outside the source directory. Both input datasets
-are synthetic. See the root README for regeneration.
+are synthetic. See [reproducible cases](../docs/reproductions.md) for regeneration.
 
 - multiple-profiles.json — default pandas, DuckDB, Polars and Arrow profiles
   failed the declared text/numeric contract; explicit pandas and Arrow passed.
