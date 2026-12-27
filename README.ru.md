@@ -10,16 +10,22 @@ ImportGuard проверяет, что происходит с данными п
 
 ## Установка
 
-Требуется Python 3.10 или новее. В виртуальном окружении выполните:
+Требуется Python 3.10 или новее.
+
+```sh
+python -m pip install "companion-importguard[pandas]"
+```
+
+Выберите нужный движок: `pandas`, `duckdb`, `polars` или `arrow`.
+Для установки всех четырёх используйте `companion-importguard[all]`.
+Опубликованные версии доступны на [PyPI](https://pypi.org/project/companion-importguard/).
+
+Для запуска примеров клонируйте репозиторий:
 
 ```sh
 git clone https://github.com/companion-oss/ImportGuard.git
 cd ImportGuard
-python -m pip install ".[pandas]"
 ```
-
-Поддерживаются pandas, DuckDB, Polars и PyArrow. Для установки всех четырёх
-движков используйте `python -m pip install ".[all]"`. Имя пакета — `companion-importguard`.
 
 ## Пример
 

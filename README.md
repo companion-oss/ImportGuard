@@ -11,17 +11,22 @@ differences against the rules you set.
 
 ## Installation
 
-Requires Python 3.10 or later. Install from source in a virtual environment:
+Requires Python 3.10 or later.
+
+```sh
+python -m pip install "companion-importguard[pandas]"
+```
+
+Choose the reader extra you need: `pandas`, `duckdb`, `polars`, or `arrow`.
+Use `companion-importguard[all]` to install all four. See
+[PyPI](https://pypi.org/project/companion-importguard/) for published versions.
+
+To follow the examples below, clone the repository:
 
 ```sh
 git clone https://github.com/companion-oss/ImportGuard.git
 cd ImportGuard
-python -m pip install ".[pandas]"
 ```
-
-The supported readers are pandas, DuckDB, Polars and PyArrow. Install the
-corresponding extra (`pandas`, `duckdb`, `polars`, `arrow`), or use
-`".[all]"` to install all four. The distribution name is `companion-importguard`.
 
 ## Example
 
