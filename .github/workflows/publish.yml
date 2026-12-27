@@ -1,0 +1,61 @@
+name: Publish 0.1.0 to PyPI
+
+# A deliberate release request on main (or a manual dispatch) is required.
+# No publishing occurs on ordinary code changes or pull requests.
+on:
+  push:
+    branches: [main]
+    paths: [".github/pypi-release.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: importguard-pypi-0.1.0
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'companion-oss/ImportGuard' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Download the verified GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            test "$(cat .github/pypi-release.txt)" = "v0.1.0"
+          fi
+          test "$(gh release view v0.1.0 --repo "$GH_REPO" --json isDraft --jq .isDraft)" = false
+          mkdir dist
+          gh release download v0.1.0 --repo "$GH_REPO" --dir dist \
+            --pattern 'companion_importguard-0.1.0-py3-none-any.whl' \
+            --pattern 'companion_importguard-0.1.0.tar.gz' \
+            --pattern 'SHA256SUMS.txt'
+          (cd dist && sha256sum --strict -c SHA256SUMS.txt)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: pypi-distributions
+          path: |
+            dist/companion_importguard-0.1.0-py3-none-any.whl
+            dist/companion_importguard-0.1.0.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: pypi-distributions
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

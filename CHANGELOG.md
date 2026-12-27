@@ -9,4 +9,4 @@
 - Text/JSON reporting, bounded examples, sample redaction and CI exit codes.
 - Python API, synthetic fixtures and unit/integration tests.
 
-Not published yet; this is a release candidate for initial user feedback.
+Initial public alpha for evaluation and feedback; not a production-ready integrity guarantee.

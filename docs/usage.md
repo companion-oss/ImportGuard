@@ -44,7 +44,7 @@ importguard audit examples/customers.csv \
 ```
 
 Distribution name: `companion-importguard`; command/import name: `importguard`.
-This source distribution is **not yet published on PyPI**.
+See the [release page](https://github.com/companion-oss/ImportGuard/releases) for distribution files.
 
 ## Reference contract
 

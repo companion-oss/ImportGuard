@@ -19,8 +19,7 @@ python -m pip install ".[pandas]"
 ```
 
 Поддерживаются pandas, DuckDB, Polars и PyArrow. Для установки всех четырёх
-движков используйте `python -m pip install ".[all]"`. Пакет пока не опубликован
-на PyPI.
+движков используйте `python -m pip install ".[all]"`. Имя пакета — `companion-importguard`.
 
 ## Пример
 

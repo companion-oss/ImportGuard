@@ -29,6 +29,12 @@ arrow = ["pyarrow>=15"]
 all = ["duckdb>=1.1", "pandas>=2.2", "polars>=1.0", "pyarrow>=15"]
 test = ["pytest>=8", "build>=1.2", "ruff>=0.9"]
 
+[project.urls]
+Homepage = "https://github.com/companion-oss/ImportGuard"
+Documentation = "https://github.com/companion-oss/ImportGuard/tree/main/docs"
+Issues = "https://github.com/companion-oss/ImportGuard/issues"
+Changelog = "https://github.com/companion-oss/ImportGuard/blob/main/CHANGELOG.md"
+
 [project.scripts]
 importguard = "importguard.cli:main"
 

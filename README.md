@@ -7,7 +7,7 @@ A successful import can still drop records, strip leading zeros from an ID,
 or convert a literal `NA` to a missing value. ImportGuard reports these
 differences against the rules you set.
 
-[Русский](README.ru.md)
+[Русский](https://github.com/companion-oss/ImportGuard/blob/main/README.ru.md)
 
 ## Installation
 
@@ -21,11 +21,11 @@ python -m pip install ".[pandas]"
 
 The supported readers are pandas, DuckDB, Polars and PyArrow. Install the
 corresponding extra (`pandas`, `duckdb`, `polars`, `arrow`), or use
-`".[all]"` to install all four. The package is not yet on PyPI.
+`".[all]"` to install all four. The distribution name is `companion-importguard`.
 
 ## Example
 
-Consider [this CSV](examples/customers.csv):
+Consider [this CSV](https://github.com/companion-oss/ImportGuard/blob/main/examples/customers.csv):
 
 ```csv
 id,state,amount
@@ -54,7 +54,7 @@ ImportGuard 0.1.0 | FAIL
     imported_value: None
 ```
 
-Run the same audit with an [explicit reader profile](examples/pandas-safe.json):
+Run the same audit with an [explicit reader profile](https://github.com/companion-oss/ImportGuard/blob/main/examples/pandas-safe.json):
 
 ```sh
 importguard audit examples/customers.csv --profile examples/pandas-safe.json \
@@ -73,13 +73,13 @@ This passes. The source stays unchanged; only the reader configuration differs.
 
 Reports are available as text or JSON (`--format json`). The CLI returns a
 nonzero exit code when a check fails, so it can run in CI. There is also a
-[Python API](docs/usage.md#python-api).
+[Python API](https://github.com/companion-oss/ImportGuard/blob/main/docs/usage.md#python-api).
 
 ## Documentation
 
-- [Usage and configuration](docs/usage.md) — contracts, reader profiles, reports and CI.
-- [Reproducible cases](docs/reproductions.md) — examples of real import problems.
-- [Design and limitations](docs/limitations.md) — how comparisons work and what they cannot establish.
+- [Usage and configuration](https://github.com/companion-oss/ImportGuard/blob/main/docs/usage.md) — contracts, reader profiles, reports and CI.
+- [Reproducible cases](https://github.com/companion-oss/ImportGuard/blob/main/docs/reproductions.md) — examples of real import problems.
+- [Design and limitations](https://github.com/companion-oss/ImportGuard/blob/main/docs/limitations.md) — how comparisons work and what they cannot establish.
 
 ImportGuard is an early alpha. It currently audits local, header-bearing CSV
 files in memory; the default limits are 64 MiB and 250,000 records. It checks
@@ -88,6 +88,6 @@ the immediate reader result, not the rest of an ETL pipeline.
 ## Contributing
 
 Bug reports with small, synthetic CSV reproductions are welcome. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for development instructions.
+[CONTRIBUTING.md](https://github.com/companion-oss/ImportGuard/blob/main/CONTRIBUTING.md) for development instructions.
 
-Licensed under [MIT](LICENSE).
+Licensed under [MIT](https://github.com/companion-oss/ImportGuard/blob/main/LICENSE).
