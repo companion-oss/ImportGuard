@@ -1,0 +1,8 @@
+{
+  "name": "pandas-explicit",
+  "engine": "pandas",
+  "options": {
+    "dtype": {"id": "string", "state": "string", "amount": "float64"},
+    "keep_default_na": false
+  }
+}

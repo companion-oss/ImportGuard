@@ -1,0 +1,10 @@
+{
+  "name": "arrow-explicit",
+  "engine": "arrow",
+  "options": {
+    "convert_options": {
+      "column_types": {"id": "string", "state": "string", "amount": "double"},
+      "strings_can_be_null": false
+    }
+  }
+}

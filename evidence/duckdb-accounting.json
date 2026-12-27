@@ -1,0 +1,221 @@
+{
+  "schema": "importguard/report/v1",
+  "tool_version": "0.1.0",
+  "status": "fail",
+  "source": {
+    "filename": "payees.csv",
+    "sha256": "372c74cfe1482d063226e7285db0c8b088f29aa85e8a9ef06b3479a68edd1d91",
+    "size_bytes": 22691663,
+    "columns": [
+      "id",
+      "amount",
+      "code",
+      "remarks"
+    ],
+    "records": 10000,
+    "reference_skipped": 0,
+    "findings": {
+      "counts": {
+        "row_width": 5000
+      },
+      "severity_counts": {
+        "error": 0,
+        "warning": 5000
+      },
+      "examples": [
+        {
+          "code": "row_width",
+          "severity": "warning",
+          "message": "Record width differs from the source header.",
+          "source_record": 1,
+          "source_line": 2,
+          "source_end_line": 2,
+          "expected_width": 4,
+          "actual_width": 5
+        },
+        {
+          "code": "row_width",
+          "severity": "warning",
+          "message": "Record width differs from the source header.",
+          "source_record": 3,
+          "source_line": 4,
+          "source_end_line": 4,
+          "expected_width": 4,
+          "actual_width": 5
+        },
+        {
+          "code": "row_width",
+          "severity": "warning",
+          "message": "Record width differs from the source header.",
+          "source_record": 5,
+          "source_line": 6,
+          "source_end_line": 6,
+          "expected_width": 4,
+          "actual_width": 5
+        },
+        {
+          "code": "row_width",
+          "severity": "warning",
+          "message": "Record width differs from the source header.",
+          "source_record": 7,
+          "source_line": 8,
+          "source_end_line": 8,
+          "expected_width": 4,
+          "actual_width": 5
+        },
+        {
+          "code": "row_width",
+          "severity": "warning",
+          "message": "Record width differs from the source header.",
+          "source_record": 9,
+          "source_line": 10,
+          "source_end_line": 10,
+          "expected_width": 4,
+          "actual_width": 5
+        }
+      ],
+      "omitted_examples": 4995
+    }
+  },
+  "contract": {
+    "delimiter": ",",
+    "quotechar": "\"",
+    "encoding": "utf-8-sig",
+    "blank_lines": "keep",
+    "text": [],
+    "numeric": [
+      "id",
+      "amount"
+    ],
+    "null_tokens": [],
+    "keys": [
+      "id"
+    ],
+    "allow_rejected": true
+  },
+  "profiles": [
+    {
+      "name": "duckdb-reject-log",
+      "engine": "duckdb",
+      "engine_version": "2.0.1",
+      "status": "fail",
+      "options": {
+        "delim": ",",
+        "header": true,
+        "auto_detect": false,
+        "columns": {
+          "id": "BIGINT",
+          "amount": "DOUBLE",
+          "code": "VARCHAR",
+          "remarks": "VARCHAR"
+        },
+        "store_rejects": true
+      },
+      "imported_columns": [
+        "id",
+        "amount",
+        "code",
+        "remarks"
+      ],
+      "imported_types": [
+        "BIGINT",
+        "DOUBLE",
+        "VARCHAR",
+        "VARCHAR"
+      ],
+      "records": {
+        "source": 10000,
+        "expected": 10000,
+        "accepted": 3526,
+        "observed_rejected": 3526,
+        "reference_skipped": 0,
+        "unaccounted": 2948,
+        "excess": 0,
+        "compared": 3526
+      },
+      "reject_observability": "available",
+      "rejected_examples": [
+        {
+          "source_record": 1,
+          "source_line": 2,
+          "source_end_line": 2
+        },
+        {
+          "source_record": 3,
+          "source_line": 4,
+          "source_end_line": 4
+        },
+        {
+          "source_record": 5,
+          "source_line": 6,
+          "source_end_line": 6
+        },
+        {
+          "source_record": 7,
+          "source_line": 8,
+          "source_end_line": 8
+        },
+        {
+          "source_record": 9,
+          "source_line": 10,
+          "source_end_line": 10
+        }
+      ],
+      "row_mapping": "key",
+      "findings": {
+        "counts": {
+          "missing_key": 2948,
+          "record_deficit": 1,
+          "rejected_records": 1
+        },
+        "severity_counts": {
+          "error": 2949,
+          "warning": 1
+        },
+        "examples": [
+          {
+            "code": "record_deficit",
+            "severity": "error",
+            "message": "Fewer records were accepted or accounted for than expected.",
+            "count": 2948
+          },
+          {
+            "code": "rejected_records",
+            "severity": "warning",
+            "message": "Importer reported rejected source records.",
+            "count": 3526
+          },
+          {
+            "code": "missing_key",
+            "severity": "error",
+            "message": "Source key is missing from the import.",
+            "key": "(Decimal('7052'),)",
+            "source_record": 7053,
+            "source_line": 7054,
+            "source_end_line": 7054
+          },
+          {
+            "code": "missing_key",
+            "severity": "error",
+            "message": "Source key is missing from the import.",
+            "key": "(Decimal('7053'),)",
+            "source_record": 7054,
+            "source_line": 7055,
+            "source_end_line": 7055
+          },
+          {
+            "code": "missing_key",
+            "severity": "error",
+            "message": "Source key is missing from the import.",
+            "key": "(Decimal('7054'),)",
+            "source_record": 7055,
+            "source_line": 7056,
+            "source_end_line": 7056
+          }
+        ],
+        "omitted_examples": 2945
+      }
+    }
+  ],
+  "note": "Counts are conservation checks, not identity proof. Positional matching assumes order preservation; key matching requires unique stable keys. CSV quoting is interpreted by the reference dialect; quoted versus unquoted empty fields are not distinguished."
+}

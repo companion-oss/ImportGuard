@@ -1,0 +1,517 @@
+{
+  "schema": "importguard/report/v1",
+  "tool_version": "0.1.0",
+  "status": "fail",
+  "source": {
+    "filename": "customers.csv",
+    "sha256": "1db8233f54de00045e690cc73e02a184d6e880a9557c7884a95e4627aa9748be",
+    "size_bytes": 57,
+    "columns": [
+      "id",
+      "state",
+      "amount"
+    ],
+    "records": 3,
+    "reference_skipped": 0,
+    "findings": {
+      "counts": {},
+      "severity_counts": {
+        "error": 0,
+        "warning": 0
+      },
+      "examples": [],
+      "omitted_examples": 0
+    }
+  },
+  "contract": {
+    "delimiter": ",",
+    "quotechar": "\"",
+    "encoding": "utf-8-sig",
+    "blank_lines": "keep",
+    "text": [
+      "id",
+      "state"
+    ],
+    "numeric": [
+      "amount"
+    ],
+    "null_tokens": [],
+    "keys": [],
+    "allow_rejected": false
+  },
+  "profiles": [
+    {
+      "name": "pandas",
+      "engine": "pandas",
+      "engine_version": "3.1.2",
+      "status": "fail",
+      "options": {},
+      "imported_columns": [
+        "id",
+        "state",
+        "amount"
+      ],
+      "imported_types": [
+        "int64",
+        "float64",
+        "float64"
+      ],
+      "records": {
+        "source": 3,
+        "expected": 3,
+        "accepted": 3,
+        "observed_rejected": 0,
+        "reference_skipped": 0,
+        "unaccounted": 0,
+        "excess": 0,
+        "compared": 3
+      },
+      "reject_observability": "unavailable",
+      "rejected_examples": [],
+      "row_mapping": "position",
+      "findings": {
+        "counts": {
+          "text_type_changed": 3,
+          "unexpected_null": 3
+        },
+        "severity_counts": {
+          "error": 6,
+          "warning": 0
+        },
+        "examples": [
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 1,
+            "source_line": 2,
+            "source_end_line": 2,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0007",
+            "imported_value": "7",
+            "imported_type": "int"
+          },
+          {
+            "code": "unexpected_null",
+            "severity": "error",
+            "message": "Non-null source value was imported as missing.",
+            "source_record": 1,
+            "source_line": 2,
+            "source_end_line": 2,
+            "column": "state",
+            "column_index": 2,
+            "source_value": "NA",
+            "imported_value": null,
+            "imported_type": "NoneType"
+          },
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 2,
+            "source_line": 3,
+            "source_end_line": 3,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0012",
+            "imported_value": "12",
+            "imported_type": "int"
+          },
+          {
+            "code": "unexpected_null",
+            "severity": "error",
+            "message": "Non-null source value was imported as missing.",
+            "source_record": 2,
+            "source_line": 3,
+            "source_end_line": 3,
+            "column": "state",
+            "column_index": 2,
+            "source_value": "NULL",
+            "imported_value": null,
+            "imported_type": "NoneType"
+          },
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 3,
+            "source_line": 4,
+            "source_end_line": 4,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0020",
+            "imported_value": "20",
+            "imported_type": "int"
+          },
+          {
+            "code": "unexpected_null",
+            "severity": "error",
+            "message": "Non-null source value was imported as missing.",
+            "source_record": 3,
+            "source_line": 4,
+            "source_end_line": 4,
+            "column": "state",
+            "column_index": 2,
+            "source_value": "",
+            "imported_value": null,
+            "imported_type": "NoneType"
+          }
+        ],
+        "omitted_examples": 0
+      }
+    },
+    {
+      "name": "duckdb",
+      "engine": "duckdb",
+      "engine_version": "2.0.1",
+      "status": "fail",
+      "options": {},
+      "imported_columns": [
+        "id",
+        "state",
+        "amount"
+      ],
+      "imported_types": [
+        "VARCHAR",
+        "VARCHAR",
+        "DOUBLE"
+      ],
+      "records": {
+        "source": 3,
+        "expected": 3,
+        "accepted": 3,
+        "observed_rejected": 0,
+        "reference_skipped": 0,
+        "unaccounted": 0,
+        "excess": 0,
+        "compared": 3
+      },
+      "reject_observability": "not_requested",
+      "rejected_examples": [],
+      "row_mapping": "position",
+      "findings": {
+        "counts": {
+          "unexpected_null": 1
+        },
+        "severity_counts": {
+          "error": 1,
+          "warning": 0
+        },
+        "examples": [
+          {
+            "code": "unexpected_null",
+            "severity": "error",
+            "message": "Non-null source value was imported as missing.",
+            "source_record": 3,
+            "source_line": 4,
+            "source_end_line": 4,
+            "column": "state",
+            "column_index": 2,
+            "source_value": "",
+            "imported_value": null,
+            "imported_type": "NoneType"
+          }
+        ],
+        "omitted_examples": 0
+      }
+    },
+    {
+      "name": "polars",
+      "engine": "polars",
+      "engine_version": "2.2.0",
+      "status": "fail",
+      "options": {},
+      "imported_columns": [
+        "id",
+        "state",
+        "amount"
+      ],
+      "imported_types": [
+        "Int64",
+        "String",
+        "Float64"
+      ],
+      "records": {
+        "source": 3,
+        "expected": 3,
+        "accepted": 3,
+        "observed_rejected": 0,
+        "reference_skipped": 0,
+        "unaccounted": 0,
+        "excess": 0,
+        "compared": 3
+      },
+      "reject_observability": "unavailable",
+      "rejected_examples": [],
+      "row_mapping": "position",
+      "findings": {
+        "counts": {
+          "text_type_changed": 3
+        },
+        "severity_counts": {
+          "error": 3,
+          "warning": 0
+        },
+        "examples": [
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 1,
+            "source_line": 2,
+            "source_end_line": 2,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0007",
+            "imported_value": "7",
+            "imported_type": "int"
+          },
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 2,
+            "source_line": 3,
+            "source_end_line": 3,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0012",
+            "imported_value": "12",
+            "imported_type": "int"
+          },
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 3,
+            "source_line": 4,
+            "source_end_line": 4,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0020",
+            "imported_value": "20",
+            "imported_type": "int"
+          }
+        ],
+        "omitted_examples": 0
+      }
+    },
+    {
+      "name": "arrow",
+      "engine": "arrow",
+      "engine_version": "25.0.1",
+      "status": "fail",
+      "options": {},
+      "imported_columns": [
+        "id",
+        "state",
+        "amount"
+      ],
+      "imported_types": [
+        "int64",
+        "null",
+        "double"
+      ],
+      "records": {
+        "source": 3,
+        "expected": 3,
+        "accepted": 3,
+        "observed_rejected": 0,
+        "reference_skipped": 0,
+        "unaccounted": 0,
+        "excess": 0,
+        "compared": 3
+      },
+      "reject_observability": "unavailable",
+      "rejected_examples": [],
+      "row_mapping": "position",
+      "findings": {
+        "counts": {
+          "text_type_changed": 3,
+          "unexpected_null": 3
+        },
+        "severity_counts": {
+          "error": 6,
+          "warning": 0
+        },
+        "examples": [
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 1,
+            "source_line": 2,
+            "source_end_line": 2,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0007",
+            "imported_value": "7",
+            "imported_type": "int"
+          },
+          {
+            "code": "unexpected_null",
+            "severity": "error",
+            "message": "Non-null source value was imported as missing.",
+            "source_record": 1,
+            "source_line": 2,
+            "source_end_line": 2,
+            "column": "state",
+            "column_index": 2,
+            "source_value": "NA",
+            "imported_value": null,
+            "imported_type": "NoneType"
+          },
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 2,
+            "source_line": 3,
+            "source_end_line": 3,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0012",
+            "imported_value": "12",
+            "imported_type": "int"
+          },
+          {
+            "code": "unexpected_null",
+            "severity": "error",
+            "message": "Non-null source value was imported as missing.",
+            "source_record": 2,
+            "source_line": 3,
+            "source_end_line": 3,
+            "column": "state",
+            "column_index": 2,
+            "source_value": "NULL",
+            "imported_value": null,
+            "imported_type": "NoneType"
+          },
+          {
+            "code": "text_type_changed",
+            "severity": "error",
+            "message": "Column declared as text was imported with a non-text value.",
+            "source_record": 3,
+            "source_line": 4,
+            "source_end_line": 4,
+            "column": "id",
+            "column_index": 1,
+            "source_value": "0020",
+            "imported_value": "20",
+            "imported_type": "int"
+          },
+          {
+            "code": "unexpected_null",
+            "severity": "error",
+            "message": "Non-null source value was imported as missing.",
+            "source_record": 3,
+            "source_line": 4,
+            "source_end_line": 4,
+            "column": "state",
+            "column_index": 2,
+            "source_value": "",
+            "imported_value": null,
+            "imported_type": "NoneType"
+          }
+        ],
+        "omitted_examples": 0
+      }
+    },
+    {
+      "name": "pandas-explicit",
+      "engine": "pandas",
+      "engine_version": "3.1.2",
+      "status": "pass",
+      "options": {
+        "dtype": {
+          "id": "string",
+          "state": "string",
+          "amount": "float64"
+        },
+        "keep_default_na": false
+      },
+      "imported_columns": [
+        "id",
+        "state",
+        "amount"
+      ],
+      "imported_types": [
+        "string",
+        "string",
+        "float64"
+      ],
+      "records": {
+        "source": 3,
+        "expected": 3,
+        "accepted": 3,
+        "observed_rejected": 0,
+        "reference_skipped": 0,
+        "unaccounted": 0,
+        "excess": 0,
+        "compared": 3
+      },
+      "reject_observability": "unavailable",
+      "rejected_examples": [],
+      "row_mapping": "position",
+      "findings": {
+        "counts": {},
+        "severity_counts": {
+          "error": 0,
+          "warning": 0
+        },
+        "examples": [],
+        "omitted_examples": 0
+      }
+    },
+    {
+      "name": "arrow-explicit",
+      "engine": "arrow",
+      "engine_version": "25.0.1",
+      "status": "pass",
+      "options": {
+        "convert_options": {
+          "column_types": {
+            "id": "string",
+            "state": "string",
+            "amount": "double"
+          },
+          "strings_can_be_null": false
+        }
+      },
+      "imported_columns": [
+        "id",
+        "state",
+        "amount"
+      ],
+      "imported_types": [
+        "string",
+        "string",
+        "double"
+      ],
+      "records": {
+        "source": 3,
+        "expected": 3,
+        "accepted": 3,
+        "observed_rejected": 0,
+        "reference_skipped": 0,
+        "unaccounted": 0,
+        "excess": 0,
+        "compared": 3
+      },
+      "reject_observability": "unavailable",
+      "rejected_examples": [],
+      "row_mapping": "position",
+      "findings": {
+        "counts": {},
+        "severity_counts": {
+          "error": 0,
+          "warning": 0
+        },
+        "examples": [],
+        "omitted_examples": 0
+      }
+    }
+  ],
+  "note": "Counts are conservation checks, not identity proof. Positional matching assumes order preservation; key matching requires unique stable keys. CSV quoting is interpreted by the reference dialect; quoted versus unquoted empty fields are not distinguished."
+}

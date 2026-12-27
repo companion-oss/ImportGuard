@@ -1,0 +1,11 @@
+{
+  "name": "duckdb-reject-log",
+  "engine": "duckdb",
+  "options": {
+    "delim": ",",
+    "header": true,
+    "auto_detect": false,
+    "columns": {"id": "BIGINT", "amount": "DOUBLE", "code": "VARCHAR", "remarks": "VARCHAR"},
+    "store_rejects": true
+  }
+}
